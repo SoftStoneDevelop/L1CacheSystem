@@ -144,7 +144,7 @@ public class MyValueService
 
   public CreateValue(long id)
   {
-    await using var lockGuard = new LockGuard(logger: _logger, parent: null);
+    using var lockGuard = new LockGuard(logger: _logger, parent: null);
 
     // Since we are at the root of the call (parent == null), we will either gain ownership of the resource immediately,
     // or at the moment when other calls stop owning it. If the waiting should not be infinite, pass a CancellationToken.
@@ -167,7 +167,7 @@ public class MyValueService
   {
     // in this method we not shure what poinc its called
     // maybe this is root call or maybe recursive
-    await using var lockGuard = new LockGuard(_logger, lockGuard);
+    using var lockGuard = new LockGuard(_logger, lockGuard);
 
     // If this is not the root (lockGuard != null) and the parent already has a lock on this key,
     // then the lock counter inside lockGuard will simply be increased.
@@ -205,7 +205,7 @@ public class MyValueService
 
   public CreateValue(long id)
   {
-    await using var lockGuard = new LockGuard(logger: _logger, parent: null);
+    using var lockGuard = new LockGuard(logger: _logger, parent: null);
 
     await _cacheSystem.GetYouCacheNameLockAsync(id, lockGuard, default);
     var value = new MyValue() { Id = id, Value = 7114 };
