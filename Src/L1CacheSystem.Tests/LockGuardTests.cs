@@ -216,7 +216,7 @@ internal class LockGuardTests
         await cache.GetColumnLockAsync(1, lockGuard2);
         Assert.That(lockGuard2.GetTotalLockCount("lock:column:1"), Is.EqualTo(3));
 
-        var execption = Assert.Throws<Exception>(async () => lockGuard.Dispose());
+        var execption = Assert.Throws<Exception>(() => lockGuard.Dispose());
         Assert.That(execption.Message, Is.EqualTo($"Key 'lock:column:1': upon releasing {nameof(LockGuard)}, no locks should remain (lock count: 2)"));
     }
 }
