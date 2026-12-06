@@ -15,7 +15,7 @@
 
 </h3>
 
-L1CacheSystem is the application’s internal cache. It was created to solve two problems that IMemoryCache couldn’t address:
+L1CacheSystem is the application’s internal cache. It was created to solve two problems that `IMemoryCache` couldn’t address:
  - The ability to filter by all cache entities
  - Blocking a specific resource by key
 
